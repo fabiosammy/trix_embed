@@ -6,9 +6,10 @@ module TrixEmbed
     include GlobalID::Identification
     include ActionText::Attachable
 
-    ALLOWED_TAGS = ActionText::ContentHelper.allowed_tags + %w[iframe]
+    # TODO: Using "|| []" is the best way to fix it?
+    ALLOWED_TAGS = (ActionText::ContentHelper.allowed_tags || []) + %w[iframe]
     ALLOWED_ATTRIBUTES = (
-      ActionText::ContentHelper.allowed_attributes + %w[
+      (ActionText::ContentHelper.allowed_attributes || []) + %w[
         allow
         allowfullscreen
         allowpaymentrequest
